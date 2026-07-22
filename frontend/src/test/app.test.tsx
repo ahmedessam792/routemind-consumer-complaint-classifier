@@ -1,26 +1,39 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { RoutingLadder } from "../components/RoutingLadder";
+import { RoutingRail } from "../components/RoutingRail";
 import { DISPLAY_LABELS } from "../lib/categories";
-import type { CategoryKey } from "../lib/types";
+import type { CategoryKey, PredictResponse } from "../lib/types";
 import App from "../App";
 
-const PROBS: Record<CategoryKey, number> = {
-  credit_card: 0.02,
-  credit_reporting: 0.9,
-  debt_collection: 0.05,
-  mortgages_and_loans: 0.02,
-  retail_banking: 0.01,
+const RESULT: PredictResponse = {
+  label: "credit_reporting",
+  display_label: "Credit Reporting",
+  confidence: 0.9,
+  probabilities: {
+    credit_card: 0.02,
+    credit_reporting: 0.9,
+    debt_collection: 0.05,
+    mortgages_and_loans: 0.02,
+    retail_banking: 0.01,
+  } as Record<CategoryKey, number>,
+  model: "minilm-tuned",
+  model_version: "1.0",
+  inference_ms: 41,
 };
 
-describe("RoutingLadder", () => {
-  it("renders all five categories with labels and percentages", () => {
+describe("RoutingRail", () => {
+  it("renders all five destinations with percentages on success", () => {
     render(
-      <RoutingLadder
-        probabilities={PROBS}
+      <RoutingRail
+        status="success"
+        result={RESULT}
         displayLabels={DISPLAY_LABELS}
-        topLabel="credit_reporting"
-        animate={false}
+        errorMessage={null}
+        reducedMotion
+        copied={false}
+        onCopy={() => {}}
+        onExport={() => {}}
+        onRetry={() => {}}
       />,
     );
     for (const label of Object.values(DISPLAY_LABELS)) {
@@ -28,6 +41,7 @@ describe("RoutingLadder", () => {
     }
     expect(screen.getByText("90.0%")).toBeInTheDocument();
     expect(screen.getByText("5.0%")).toBeInTheDocument();
+    expect(screen.getByText(/routed to/i)).toBeInTheDocument();
   });
 });
 
@@ -75,12 +89,11 @@ describe("App", () => {
     );
   });
 
-  it("renders the hero and primary action", async () => {
+  it("renders the hero headline without a trailing period", () => {
     render(<App />);
-    expect(
-      screen.getByRole("heading", { name: /route every complaint/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /analyze/i })).toBeInTheDocument();
-    expect(await screen.findByText(/awaiting intake/i)).toBeInTheDocument();
+    const heading = screen.getByRole("heading", { name: /route every complaint to the right category/i });
+    expect(heading).toBeInTheDocument();
+    expect(heading.textContent?.trim().endsWith(".")).toBe(false);
+    expect(screen.getByRole("button", { name: /route complaint/i })).toBeInTheDocument();
   });
 });

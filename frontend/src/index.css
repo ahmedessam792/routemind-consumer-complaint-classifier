@@ -3,87 +3,80 @@
 /* Drive dark mode from the data-theme attribute set on <html>. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* ------------------------------------------------------------------ tokens */
+/* =========================================================== tokens ====== */
 :root {
-  --rm-plane: #f4f5f7;
-  --rm-surface: #fcfcfd;
-  --rm-elevated: #ffffff;
-  --rm-ink: #12151a;
-  --rm-ink-2: #565b63;
-  --rm-muted: #8a8f98;
-  --rm-hairline: #e4e6ea;
-  --rm-hairline-strong: #d3d6db;
-  --rm-signal: #0e8c93;
-  --rm-signal-ink: #0a6f75;
-  --rm-signal-weak: rgba(14, 140, 147, 0.12);
-  --rm-btn-ink: #14181d;
-  --rm-btn-ink-text: #f5f6f7;
-  --rm-shadow-panel: 0 1px 2px rgba(18, 21, 26, 0.05), 0 1px 0 rgba(18, 21, 26, 0.02);
-  --rm-shadow-slip: 0 18px 44px -20px rgba(18, 21, 26, 0.28);
+  /* warm porcelain light theme */
+  --rm-plane: #efe9de;
+  --rm-field: #f6f1e8;
+  --rm-field-2: #fbf7f0;
+  --rm-raise: #fffdf8;
+  --rm-ink: #171a21;
+  --rm-ink-2: #54586a;
+  --rm-muted: #8f8a7c;
+  --rm-hairline: #e0d8c9;
+  --rm-hairline-2: #d3cabb;
 
-  /* category accents — light */
-  --cat-credit_card: #eda100;
-  --cat-credit_reporting: #2a78d6;
-  --cat-debt_collection: #e34948;
-  --cat-mortgages_and_loans: #008300;
-  --cat-retail_banking: #e87ba4;
+  /* champagne / brass signal accent (chrome) */
+  --rm-signal: #b8892e;
+  --rm-signal-2: #96701f;
+  --rm-signal-soft: rgba(184, 137, 46, 0.14);
 
-  --rm-r-sm: 6px;
-  --rm-r: 10px;
-  --rm-r-lg: 14px;
+  /* jewel destinations — light */
+  --cat-credit_card: #0f9c7d;
+  --cat-credit_reporting: #5f4ee0;
+  --cat-debt_collection: #c9415c;
+  --cat-mortgages_and_loans: #2f6fd0;
+  --cat-retail_banking: #b23fae;
 
-  --rm-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --rm-r: 4px;
+  --rm-r-lg: 8px;
+  --rm-ease: cubic-bezier(0.22, 0.68, 0.16, 1);
+  --rm-grid: rgba(23, 26, 33, 0.04);
 
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --rm-plane: #0d0f12;
-  --rm-surface: #14181d;
-  --rm-elevated: #1a1f26;
-  --rm-ink: #f2f4f7;
-  --rm-ink-2: #a8aeb8;
-  --rm-muted: #6b727c;
-  --rm-hairline: #232a31;
-  --rm-hairline-strong: #2f3841;
-  --rm-signal: #2cc0c9;
-  --rm-signal-ink: #6fe0e6;
-  --rm-signal-weak: rgba(44, 192, 201, 0.14);
-  --rm-btn-ink: #edeee8;
-  --rm-btn-ink-text: #14181d;
-  --rm-shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --rm-shadow-slip: 0 20px 50px -22px rgba(0, 0, 0, 0.7);
+  /* midnight navy dark theme */
+  --rm-plane: #080b14;
+  --rm-field: #0e1424;
+  --rm-field-2: #131a2e;
+  --rm-raise: #18203a;
+  --rm-ink: #eaecf3;
+  --rm-ink-2: #9aa3b8;
+  --rm-muted: #5d6680;
+  --rm-hairline: #20293f;
+  --rm-hairline-2: #2b3550;
 
-  /* category accents — dark */
-  --cat-credit_card: #c98500;
-  --cat-credit_reporting: #3987e5;
-  --cat-debt_collection: #e66767;
-  --cat-mortgages_and_loans: #008300;
-  --cat-retail_banking: #d55181;
+  --rm-signal: #e7c689;
+  --rm-signal-2: #f0d6a3;
+  --rm-signal-soft: rgba(231, 198, 137, 0.16);
+
+  /* jewel destinations — dark */
+  --cat-credit_card: #23a487;
+  --cat-credit_reporting: #7d6bf0;
+  --cat-debt_collection: #e05a72;
+  --cat-mortgages_and_loans: #3a86e0;
+  --cat-retail_banking: #cf5fb0;
+
+  --rm-grid: rgba(255, 255, 255, 0.035);
 
   color-scheme: dark;
 }
 
-/* Map tokens into Tailwind's theme so utilities like text-ink / bg-surface work. */
 @theme inline {
   --color-plane: var(--rm-plane);
-  --color-surface: var(--rm-surface);
-  --color-elevated: var(--rm-elevated);
+  --color-field: var(--rm-field);
   --color-ink: var(--rm-ink);
   --color-ink-2: var(--rm-ink-2);
   --color-muted: var(--rm-muted);
   --color-hairline: var(--rm-hairline);
   --color-signal: var(--rm-signal);
-  --font-display: "Fraunces Variable", Georgia, serif;
-  --font-sans: "Inter Variable", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "Bricolage Grotesque Variable", Georgia, serif;
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
 }
 
-/* -------------------------------------------------------------------- base */
-* {
-  border-color: var(--rm-hairline);
-}
-
+/* ============================================================= base ====== */
 html,
 body,
 #root {
@@ -92,150 +85,167 @@ body,
 
 body {
   margin: 0;
-  background: var(--rm-plane);
   color: var(--rm-ink);
   font-family: var(--font-sans);
   font-synthesis-weight: none;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Layered tonal ground: a soft top-light wash over the plane. */
+  background-color: var(--rm-plane);
+  background-image:
+    radial-gradient(120% 90% at 78% -10%, var(--rm-field-2) 0%, transparent 55%),
+    radial-gradient(90% 70% at 8% 0%, color-mix(in oklab, var(--rm-signal) 6%, transparent) 0%, transparent 45%);
+  background-attachment: fixed;
 }
 
 ::selection {
-  background: var(--rm-signal-weak);
+  background: var(--rm-signal-soft);
 }
 
-/* Visible keyboard focus everywhere. */
 :where(a, button, input, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--rm-signal);
-  outline-offset: 2px;
-  border-radius: var(--rm-r-sm);
+  outline-offset: 3px;
+  border-radius: var(--rm-r);
 }
 
-/* --------------------------------------------------------------- utilities */
+.rm-tab {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-display);
+}
+
+.rm-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rm-muted);
+}
+
+.rm-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* Faint engineering grid used inside the rail field only. */
+.rm-grid-bg {
+  background-image:
+    linear-gradient(var(--rm-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rm-grid) 1px, transparent 1px);
+  background-size: 34px 34px;
+  background-position: center;
+}
+
+/* ======================================================= components ====== */
 @layer components {
-  .rm-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--rm-muted);
-    font-weight: 500;
-  }
-
-  .rm-panel {
-    background: var(--rm-surface);
-    border: 1px solid var(--rm-hairline);
-    border-radius: var(--rm-r-lg);
-    box-shadow: var(--rm-shadow-panel);
-  }
-
-  .rm-btn {
+  .rm-action {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
+    gap: 0.55rem;
     font-family: var(--font-sans);
-    font-weight: 500;
-    font-size: 0.9375rem;
-    line-height: 1;
-    padding: 0.75rem 1.15rem;
-    border-radius: var(--rm-r);
-    border: 1px solid transparent;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--rm-ink);
+    background: transparent;
+    border: 0;
+    padding: 0;
     cursor: pointer;
-    transition: transform 0.12s var(--rm-ease), background 0.16s var(--rm-ease),
-      border-color 0.16s var(--rm-ease), color 0.16s var(--rm-ease), opacity 0.16s;
-    user-select: none;
+    transition: color 0.16s var(--rm-ease), gap 0.16s var(--rm-ease), opacity 0.16s;
   }
-  .rm-btn:active {
-    transform: translateY(1px);
-  }
-  .rm-btn:disabled {
-    opacity: 0.5;
+  .rm-action:disabled {
+    opacity: 0.4;
     cursor: not-allowed;
   }
 
-  .rm-btn-primary {
-    background: var(--rm-btn-ink);
-    color: var(--rm-btn-ink-text);
-  }
-  .rm-btn-primary:hover:not(:disabled) {
-    background: var(--rm-ink);
-  }
-
-  .rm-btn-ghost {
-    background: transparent;
-    color: var(--rm-ink-2);
-    border-color: var(--rm-hairline);
-  }
-  .rm-btn-ghost:hover:not(:disabled) {
+  /* Primary route action: a decisive line, not a pill. */
+  .rm-route {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
     color: var(--rm-ink);
-    border-color: var(--rm-hairline-strong);
-    background: var(--rm-elevated);
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid var(--rm-signal);
+    padding: 0.35rem 0.1rem 0.5rem;
+    cursor: pointer;
+    transition: gap 0.18s var(--rm-ease), color 0.16s, border-color 0.16s, opacity 0.16s;
+  }
+  .rm-route:hover:not(:disabled) {
+    gap: 0.95rem;
+    color: var(--rm-signal-2);
+  }
+  .rm-route:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    border-bottom-color: var(--rm-hairline-2);
   }
 
-  .rm-chip {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.02em;
-    padding: 0.32rem 0.6rem 0.32rem 0.55rem;
-    border-radius: 999px;
-    border: 1px solid var(--rm-hairline);
-    background: var(--rm-elevated);
-    color: var(--rm-ink-2);
-    cursor: pointer;
+  .rm-ghost {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    transition: transform 0.12s var(--rm-ease), border-color 0.16s var(--rm-ease),
-      color 0.16s var(--rm-ease);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--rm-ink-2);
+    background: transparent;
+    border: 0;
+    padding: 0.2rem 0;
+    cursor: pointer;
+    transition: color 0.16s var(--rm-ease);
+  }
+  .rm-ghost:hover {
+    color: var(--rm-ink);
+  }
+
+  /* Quiet example entry — a text tab, not a pill. */
+  .rm-example {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    color: var(--rm-ink-2);
+    background: transparent;
+    border: 0;
+    padding: 0.25rem 0;
+    cursor: pointer;
+    transition: color 0.16s var(--rm-ease);
     white-space: nowrap;
   }
-  .rm-chip:hover {
-    transform: translateY(-1px);
+  .rm-example:hover {
     color: var(--rm-ink);
-    border-color: var(--rm-hairline-strong);
+  }
+  .rm-example:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
   }
 }
 
-/* ---------------------------------------------------------- motion & a11y */
-@keyframes rm-sweep {
-  0% {
-    transform: translateX(-110%);
-  }
-  100% {
-    transform: translateX(210%);
-  }
+/* ========================================================== motion ======= */
+@keyframes rm-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.82); }
+}
+@keyframes rm-dash {
+  to { stroke-dashoffset: -24; }
 }
 @keyframes rm-rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-@keyframes rm-stamp {
-  0% {
-    opacity: 0;
-    transform: scale(1.08) rotate(-0.4deg);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(0.985) rotate(-0.4deg);
-  }
-  100% {
-    transform: scale(1) rotate(-0.4deg);
-  }
+@keyframes rm-ignite {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
 }
 
-.rm-rise {
-  animation: rm-rise 0.42s var(--rm-ease) both;
-}
-.rm-stamp {
-  animation: rm-stamp 0.5s var(--rm-ease) both;
-}
+.rm-rise { animation: rm-rise 0.5s var(--rm-ease) both; }
 
 @media (prefers-reduced-motion: reduce) {
   *,

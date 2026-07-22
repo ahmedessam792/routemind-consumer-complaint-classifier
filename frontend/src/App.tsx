@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Header } from "./components/Header";
-import { IntakePanel } from "./components/IntakePanel";
-import { ModelInfoStrip } from "./components/ModelInfoStrip";
-import { RecentHistory } from "./components/RecentHistory";
-import { RoutingSlip, type SlipStatus } from "./components/RoutingSlip";
+import { TopBar } from "./components/TopBar";
+import { Intake } from "./components/Intake";
+import { RoutingRail, type RailStatus } from "./components/RoutingRail";
+import { ModelNote } from "./components/ModelNote";
+import { RecentTrail } from "./components/RecentTrail";
 import { ApiError, checkReady, getModelInfo, predict } from "./lib/api";
 import { CATEGORIES, DISPLAY_LABELS } from "./lib/categories";
 import { MAX_CHARS } from "./lib/constants";
@@ -15,7 +15,7 @@ export default function App() {
   const reducedMotion = usePrefersReducedMotion();
 
   const [text, setText] = useState("");
-  const [status, setStatus] = useState<SlipStatus>("idle");
+  const [status, setStatus] = useState<RailStatus>("idle");
   const [result, setResult] = useState<PredictResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [ready, setReady] = useState<boolean | null>(null);
@@ -43,7 +43,7 @@ export default function App() {
     return () => ctrl.abort();
   }, []);
 
-  // Keyboard: "/" focuses the complaint field (unless already typing).
+  // "/" focuses the complaint field (unless already typing).
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       const el = document.activeElement;
@@ -57,14 +57,20 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const analyze = useCallback(async () => {
+  const route = useCallback(async () => {
     const trimmed = text.trim();
     if (!trimmed || trimmed.length > MAX_CHARS) return;
 
     setStatus("loading");
     setError(null);
+    setResult(null);
+    // Hold the scanning beat briefly so the routing motion reads on fast CPUs.
+    const minBeat = reducedMotion ? 0 : 480;
+    const started = performance.now();
     try {
       const res = await predict(trimmed);
+      const elapsed = performance.now() - started;
+      if (elapsed < minBeat) await new Promise((r) => setTimeout(r, minBeat - elapsed));
       setResult(res);
       setStatus("success");
       pushHistory({
@@ -77,17 +83,16 @@ export default function App() {
       if (err instanceof ApiError) {
         setError(
           err.status === 503
-            ? "The model service is starting or unavailable. Make sure the inference service is running, then try again."
+            ? "The model service is starting or unavailable. Make sure it is running, then try again."
             : err.message,
         );
       } else {
-        setError("RouteMind can't reach the model service. Make sure it's running, then try again.");
+        setError("RouteMind can't reach the model service. Make sure it is running, then try again.");
       }
       setStatus("error");
-      // Re-probe readiness so the header reflects reality.
       setReady(await checkReady());
     }
-  }, [text, pushHistory]);
+  }, [text, pushHistory, reducedMotion]);
 
   const clear = useCallback(() => {
     setText("");
@@ -124,15 +129,15 @@ export default function App() {
 
   const copyResult = useCallback(async () => {
     const data = buildExport();
-    if (!data) return;
-    const text =
-      `RouteMind — ${data.predicted_category} (${(data.confidence * 100).toFixed(1)}% confidence)\n` +
-      `Suggested department: ${data.suggested_department}\n` +
-      Object.entries(result!.probabilities)
-        .map(([k, v]) => `  ${CATEGORIES[k as keyof typeof CATEGORIES].key}: ${(v * 100).toFixed(2)}%`)
+    if (!data || !result) return;
+    const out =
+      `RouteMind route: ${data.predicted_category} (${(data.confidence * 100).toFixed(1)}% confidence)\n` +
+      `Destination: ${data.suggested_department}\n` +
+      Object.entries(result.probabilities)
+        .map(([k, v]) => `  ${k}: ${(v * 100).toFixed(2)}%`)
         .join("\n");
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(out);
       setCopied(true);
       if (copyTimer.current) window.clearTimeout(copyTimer.current);
       copyTimer.current = window.setTimeout(() => setCopied(false), 1800);
@@ -153,61 +158,48 @@ export default function App() {
     URL.revokeObjectURL(url);
   }, [buildExport]);
 
+  const displayLabels = modelInfo?.display_labels ?? DISPLAY_LABELS;
+
   return (
-    <div className="min-h-full">
-      <Header theme={theme} onToggleTheme={toggleTheme} ready={ready} />
+    <div className="flex min-h-full flex-col">
+      <TopBar theme={theme} onToggleTheme={toggleTheme} ready={ready} />
 
-      <main className="mx-auto max-w-6xl px-5 pb-16 pt-6 sm:px-8 sm:pt-9">
-        <Intro />
-
-        <div className="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-[1.05fr_0.95fr]">
-          <IntakePanel
+      <main className="flex flex-1 flex-col px-6 pb-6 sm:px-10">
+        <div className="grid flex-1 items-stretch gap-10 py-8 lg:grid-cols-[minmax(0,34%)_minmax(0,1fr)] lg:gap-14 lg:py-0">
+          <Intake
             ref={inputRef}
             value={text}
             onChange={setText}
-            onAnalyze={analyze}
+            onRoute={route}
             onClear={clear}
             onLoadExample={loadExample}
             loading={status === "loading"}
             ready={ready}
           />
-          <RoutingSlip
-            status={status}
-            result={result}
-            displayLabels={modelInfo?.display_labels ?? DISPLAY_LABELS}
-            errorMessage={error}
-            reducedMotion={reducedMotion}
-            copied={copied}
-            onCopy={copyResult}
-            onExport={exportJson}
-            onRetry={analyze}
-          />
+          {/* Full-bleed right region — extends to the viewport edges, not a card. */}
+          <div className="flex lg:-mr-10">
+            <RoutingRail
+              status={status}
+              result={result}
+              displayLabels={displayLabels}
+              errorMessage={error}
+              reducedMotion={reducedMotion}
+              copied={copied}
+              onCopy={copyResult}
+              onExport={exportJson}
+              onRetry={route}
+            />
+          </div>
         </div>
 
-        <RecentHistory items={history} onClear={clearHistory} />
-        <ModelInfoStrip info={modelInfo} />
+        <footer
+          className="flex flex-wrap items-center justify-between gap-4 border-t pt-4"
+          style={{ borderColor: "var(--rm-hairline)" }}
+        >
+          <ModelNote info={modelInfo} />
+          <RecentTrail items={history} onClear={clearHistory} />
+        </footer>
       </main>
-    </div>
-  );
-}
-
-function Intro() {
-  return (
-    <div className="max-w-2xl">
-      <div className="rm-eyebrow" style={{ color: "var(--rm-signal-ink)" }}>
-        On-device complaint intelligence
-      </div>
-      <h1
-        className="mt-3 text-[2rem] leading-[1.08] tracking-[-0.02em] sm:text-[2.7rem]"
-        style={{ fontFamily: "var(--font-display)", fontWeight: 600 }}
-      >
-        Route every complaint to the right category.
-      </h1>
-      <p className="mt-3 text-[1.02rem] leading-relaxed" style={{ color: "var(--rm-ink-2)" }}>
-        RouteMind reads a consumer complaint and dispatches it to one of five departments —
-        with a confidence score and the full breakdown across every category. Fast, explainable,
-        and processed entirely on this machine.
-      </p>
     </div>
   );
 }

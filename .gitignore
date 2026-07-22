@@ -28,6 +28,7 @@ minilm_deployment_handoff.md
 # Playwright artifacts / local screenshots
 .playwright-mcp/
 rm-*.png
+rd-*.png
 
 # OS / editor
 .DS_Store

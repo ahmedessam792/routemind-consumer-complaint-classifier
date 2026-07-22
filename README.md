@@ -122,22 +122,19 @@ npm run test
 ---
 
 ## Recording the LinkedIn demo (≈45–60s)
-1. **Open on the empty state** (dark theme reads best on video). The editorial headline,
-   "local · private" indicator, and "Awaiting intake" slip immediately say *polished AI
-   product*, not notebook.
-2. **Click an example chip** (e.g. *Report*) — the complaint fills the workspace; point out
-   the live character/token counter.
-3. **Click Analyze.** Let the scanning/resolve animation play: the slip stamps *Routed to
-   Credit Reporting*, the confidence counts up to 89.8%, and the five-lane routing ladder
-   fills in category colors.
-4. **Hover a ladder lane** to reveal the exact probability tooltip; call out the
-   top-vs-runner-up lead and the ~40 ms inference time.
-5. **Cycle two more examples** (e.g. *Collection*, *Banking*) to show different routes and
-   colors — reinforces that all five categories work.
-6. **Toggle light/dark** once to show the theme system.
-7. **Expand "Why MiniLM?"** to reveal the real metrics table (accuracy, F1, size, latency)
-   and the model comparison — credibility.
-8. **End on Export JSON / Copy result** to show it produces real, portable output.
+1. **Open on standby in dark theme.** The midnight field, the champagne "on-device" signal,
+   and the five destination tracks of the routing line immediately read as a polished product.
+2. **Click an example** (e.g. *Report*) to fill the intake.
+3. **Click Route complaint.** Watch the signature: the champagne signal node travels the
+   spine, switches into the *Credit Reporting* track, that destination ignites in its jewel
+   tone with ambient light, and the confidence figure counts up.
+4. **Point out the five exact probabilities** on the tracks and the top-vs-runner-up lead and
+   ~40 ms inference time.
+5. **Cycle two more examples** (e.g. *Collection*, *Loan*) so a different destination lights
+   in a different jewel — all five routes work.
+6. **Toggle light/dark** once to show the warm-porcelain and midnight-navy themes.
+7. **Optional:** open the quiet *Metrics* note for the real accuracy / F1 / latency figures.
+8. **End on Export JSON / Copy** to show real, portable output.
 
 Documentation: `docs/PROJECT_CONTEXT.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN.md`,
 `docs/SKILLS_AND_MCP.md`.
