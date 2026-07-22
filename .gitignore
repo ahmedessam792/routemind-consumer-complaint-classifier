@@ -1,0 +1,36 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.next/
+*.tsbuildinfo
+
+# Model weights and archives
+backend/model/
+minilm_best.zip
+
+# Claude Code and local project context
+CLAUDE.md
+CLAUDE_SKILLS.md
+minilm_deployment_handoff.md
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Playwright artifacts / local screenshots
+.playwright-mcp/
+rm-*.png
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
